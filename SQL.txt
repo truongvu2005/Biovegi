@@ -1,0 +1,30 @@
+-- 1. Xóa bảng cũ nếu tồn tại để tránh lỗi trùng lặp
+DROP TABLE IF EXISTS `products`;
+
+-- 2. Tạo bảng mới với đầy đủ các cột
+CREATE TABLE `products` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `price` int(11) NOT NULL,
+  `category` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `image` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `recipe` text COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 3. Chèn dữ liệu (Data y hệt trong ảnh)
+INSERT INTO `products` (`id`, `name`, `price`, `category`, `image`, `description`, `created_at`, `recipe`) VALUES
+(1, 'Táo Envy Mỹ', 120000, 'Táo Nhập Khẩu', 'asset/img/Tao.png', 'Trong 100g: 52 Calo, 14g Carbs, 2.4g Chất xơ, 4.6mg Vitamin C, 107mg Kali.', '2025-12-10 00:45:28', '🥗 <b>Combo Salad:</b> Táo Envy + <a href=\"ChiTietSanPham.php?id=7\">Nho Đen Mỹ</a> + <a href=\"ChiTietSanPham.php?id=6\">Dưa Lưới Taki</a> + Sốt mè rang.'),
+(2, 'Cam Vàng Úc', 95000, 'Cam Nhập Khẩu', 'asset/img/Cam.png', 'Trong 100g: 47 Calo, 12g Carbs, 2.4g Chất xơ, 53mg Vitamin C (88% DV), 11mcg Folate.', '2025-12-10 00:45:28', '🍹 <b>Nước Ép Sunshine:</b> Cam Vàng + <a href=\"ChiTietSanPham.php?id=12\">Thơm Queen</a> + <a href=\"ChiTietSanPham.php?id=8\">Chanh Vàng</a> + Mật ong.'),
+(3, 'Xoài Cát Hòa Lộc', 75000, 'Xoài Nội Địa', 'asset/img/Xoai.png', 'Trong 100g: 60 Calo, 15g Carbs, 1.6g Chất xơ, 36.4mg Vitamin C, 1082 IU Vitamin A.', '2025-12-10 00:45:28', '🥤 <b>Sinh Tố Nhiệt Đới:</b> Xoài Cát + <a href=\"ChiTietSanPham.php?id=12\">Thơm Queen</a> + Sữa chua + Đá bào.'),
+(4, 'Bơ Booth Đắk Lắk', 85000, 'Bơ Nội Địa', 'asset/img/Bo.png', 'Trong 100g: 160 Calo, 14.7g Chất béo tốt, 8.5g Carbs, 6.7g Chất xơ, 485mg Kali.', '2025-12-10 00:45:28', '🥑 <b>Salad Béo Ngậy:</b> Bơ Booth + <a href=\"ChiTietSanPham.php?id=3\">Xoài Cát</a> + Rau mầm + Sốt Mayonnaise.'),
+(5, 'Việt Quất Peru', 250000, 'Quả Mọng', 'asset/img/VietQuat.png', 'Trong 100g: 57 Calo, 14g Carbs, 2.4g Chất xơ, 9.7mg Vitamin C, 19.3mcg Vitamin K.', '2025-12-10 00:45:28', '🥣 <b>Yogurt Bowl:</b> Việt Quất + <a href=\"ChiTietSanPham.php?id=11\">Mâm Xôi Đỏ</a> + <a href=\"ChiTietSanPham.php?id=1\">Táo Envy</a> + Yến mạch.'),
+(6, 'Dưa Lưới Taki', 150000, 'Dưa Nội Địa', 'asset/img/Dualuoi.png', 'Trong 100g: 34 Calo, 8g Carbs, 0.9g Chất xơ, 36.7mg Vitamin C, 3382 IU Vitamin A.', '2025-12-10 00:45:28', '🍡 <b>Xiên Trái Cây:</b> Dưa Lưới Taki + <a href=\"ChiTietSanPham.php?id=1\">Táo Envy</a> + <a href=\"ChiTietSanPham.php?id=12\">Thơm Queen</a> + Muối tôm.'),
+(7, 'Nho Đen Mỹ', 120000, 'Nho Nhập Khẩu', 'asset/img/Nho.png', 'Trong 100g: 69 Calo, 18g Carbs, 0.9g Chất xơ, 191mg Kali, 14.6mcg Vitamin K.', '2025-12-10 00:45:28', '🍷 <b>Nước Ép Tím:</b> Nho Đen Mỹ + <a href=\"ChiTietSanPham.php?id=1\">Táo Envy</a> + Lá bạc hà.'),
+(8, 'Chanh Vàng Mexico', 95000, 'Chanh Nhập Khẩu', 'asset/img/Chanh.png', 'Trong 100g: 29 Calo, 9g Carbs, 2.8g Chất xơ, 53mg Vitamin C, 138mg Kali.', '2025-12-10 00:45:28', '🍸 <b>Soda Berry:</b> Chanh Vàng + <a href=\"ChiTietSanPham.php?id=11\">Mâm Xôi Đỏ</a> + Nước có ga (7Up/Sprite).'),
+(9, 'Đu Đủ Ruột Đỏ', 75000, 'Trái Cây Nội Địa', 'asset/img/DuDu.png', 'Trong 100g: 43 Calo, 11g Carbs, 1.7g Chất xơ, 62mg Vitamin C, 950 IU Vitamin A.', '2025-12-10 00:45:28', '🥗 <b>Gỏi Thái Lan:</b> Đu Đủ + <a href=\"ChiTietSanPham.php?id=3\">Xoài Cát</a> + <a href=\"ChiTietSanPham.php?id=8\">Chanh Vàng</a> + Đậu phộng.'),
+(10, 'Lựu Ấn Độ', 85000, 'Trái Nhập Khẩu', 'asset/img/Luu.png', 'Trong 100g: 83 Calo, 18.7g Carbs, 4g Chất xơ, 10.2mg Vitamin C, 16.4mcg Vitamin K.', '2025-12-10 00:45:28', '🍹 <b>Trà Lựu Cam:</b> Hạt Lựu + <a href=\"ChiTietSanPham.php?id=2\">Cam Vàng</a> + <a href=\"ChiTietSanPham.php?id=1\">Táo Envy</a> + Trà túi lọc.'),
+(11, 'Mâm Xôi Đỏ', 250000, 'Quả Mọng', 'asset/img/MamXoi.png', 'Trong 100g: 52 Calo, 11.9g Carbs, 6.5g Chất xơ (Rất cao), 26.2mg Vitamin C.', '2025-12-10 00:45:28', '💧 <b>Nước Detox:</b> Mâm Xôi Đỏ + <a href=\"ChiTietSanPham.php?id=5\">Việt Quất</a> + <a href=\"ChiTietSanPham.php?id=8\">Chanh Vàng</a> + Nước lọc.'),
+(12, 'Thơm Queen', 150000, 'Trái Cây Nội Địa', 'asset/img/Thom.png', 'Trong 100g: 50 Calo, 13g Carbs, 1.4g Chất xơ, 47.8mg Vitamin C, 0.9mg Mangan.', '2025-12-10 00:45:28', '🔥 <b>Nước Ép Đốt Mỡ:</b> Thơm Queen + <a href=\"ChiTietSanPham.php?id=1\">Táo Envy</a> + <a href=\"ChiTietSanPham.php?id=2\">Cam Vàng</a> + Cần tây.');

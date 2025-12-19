@@ -1,0 +1,135 @@
+/* --- Footer Styles --- */
+
+footer {
+  background-color: #38761d;
+  color: #fff;
+  padding: 40px 0 10px;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.footer-section {
+  flex: 1;
+  min-width: 250px;
+  margin-bottom: 30px;
+  padding-right: 20px;
+}
+
+.footer-section h3 {
+  color: #fff;
+  margin-bottom: 20px;
+  font-size: 1.2em;
+  font-weight: 600;
+  border-bottom: 2px solid #a4c2f4; /* Màu nổi bật nhẹ */
+  padding-bottom: 5px;
+  display: inline-block;
+}
+
+.footer-section .logo {
+  font-size: 1.8em;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #a4c2f4; /* Tông màu xanh nhạt nổi bật */
+}
+
+.footer-section .logo i {
+  margin-right: 10px;
+  color: #fff;
+}
+
+.footer-section p {
+  line-height: 1.6;
+  font-weight: 300;
+  margin-bottom: 15px;
+}
+
+/* Links Section */
+.footer-section.links ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section.links ul li {
+  margin-bottom: 10px;
+}
+
+.footer-section.links ul li a {
+  color: #ccc;
+  text-decoration: none;
+  transition: color 0.3s;
+  font-weight: 400;
+}
+
+.footer-section.links ul li a:hover {
+  color: #a4c2f4;
+}
+
+/* Contact Section */
+.footer-section.contact p {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.footer-section.contact i {
+  margin-right: 10px;
+  color: #a4c2f4;
+  font-size: 1.1em;
+}
+
+/* Social Links */
+.social-links a {
+  color: #fff;
+  font-size: 1.2em;
+  margin-right: 15px;
+  transition: color 0.3s;
+}
+
+.social-links a:hover {
+  color: #a4c2f4;
+}
+
+/* Newsletter Section */
+.footer-section.newsletter input[type="email"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: none;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-weight: 400;
+}
+
+.footer-section.newsletter button {
+  background-color: #a4c2f4;
+  color: #38761d;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  font-weight: 600;
+  width: 100%;
+}
+
+.footer-section.newsletter button:hover {
+  background-color: #8caffb;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  text-align: center;
+  padding-top: 20px;
+  margin-top: 30px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.9em;
+  font-weight: 300;
+}

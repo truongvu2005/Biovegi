@@ -1,0 +1,25 @@
+-- 1. Tạo bảng đơn hàng
+CREATE TABLE orders (
+    id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    user_id INT(11) NOT NULL,
+    fullname VARCHAR(100) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    address VARCHAR(255) NOT NULL,
+    note TEXT,
+    total_money DECIMAL(10,0) NOT NULL,
+    status VARCHAR(50) DEFAULT 'DangXuLy', -- Các trạng thái: DangXuLy, DangGiao, DaGiao, Huy
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+-- 2. Tạo bảng chi tiết đơn hàng (Lưu từng món sản phẩm)
+CREATE TABLE order_details (
+    id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    order_id INT(11) NOT NULL,
+    product_id INT(11) NOT NULL,
+    price DECIMAL(10,0) NOT NULL, -- Lưu giá tại thời điểm mua (tránh trường hợp sau này đổi giá)
+    num INT(11) NOT NULL,         -- Số lượng
+    total_price DECIMAL(10,0) NOT NULL, -- Tổng tiền (price * num)
+    FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+    FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+);

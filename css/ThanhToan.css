@@ -1,0 +1,275 @@
+/* css/ThanhToan.css */
+
+/* 1. Cấu trúc chung */
+body {
+  background-color: #f5f7fa;
+  font-family: "Poppins", sans-serif;
+  color: #333;
+}
+
+main {
+  padding-bottom: 50px;
+}
+
+.checkout-wrapper {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr; /* Chia cột: 60% Form - 40% Bill */
+  gap: 30px;
+  align-items: start;
+}
+
+/* Responsive: Trên điện thoại thì xếp dọc */
+@media (max-width: 768px) {
+  .checkout-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 2. Card (Khung trắng) */
+.checkout-form-card,
+.order-summary-card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* 3. Tiêu đề */
+h2,
+h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #2c3e50;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 10px;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* 4. Form inputs */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 1px solid #dfe6e9;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border 0.3s;
+  box-sizing: border-box; /* Quan trọng để không vỡ khung */
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #27ae60;
+  box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+}
+
+/* 5. Phương thức thanh toán (Radio Custom) */
+.payment-section {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px dashed #ddd;
+}
+
+.payment-option {
+  display: flex;
+  align-items: center;
+  padding: 15px;
+  margin-bottom: 10px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.payment-option:hover {
+  background-color: #f9fffb;
+  border-color: #27ae60;
+}
+
+.payment-option input {
+  width: 20px;
+  height: 20px;
+  margin-right: 15px;
+  accent-color: #27ae60;
+}
+
+.option-content {
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.option-content i {
+  font-size: 1.2rem;
+  margin-right: 10px;
+  width: 30px;
+  text-align: center;
+}
+
+/* 6. Danh sách đơn hàng bên phải */
+.order-list {
+  max-height: 400px;
+  overflow-y: auto;
+  margin-bottom: 20px;
+}
+
+.order-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.order-item img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 6px;
+  margin-right: 15px;
+  border: 1px solid #eee;
+}
+
+.item-info {
+  flex: 1;
+}
+
+.item-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 4px;
+}
+
+.item-qty {
+  font-size: 0.85rem;
+  color: #7f8c8d;
+}
+
+.item-price {
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.total-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #d35400;
+  margin-top: 10px;
+  padding-top: 15px;
+  border-top: 2px dashed #ddd;
+}
+
+/* 7. Nút đặt hàng */
+.btn-confirm {
+  width: 100%;
+  background-color: #d35400;
+  color: white;
+  border: none;
+  padding: 16px;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 25px;
+  transition: background 0.3s;
+}
+
+.btn-confirm:hover {
+  background-color: #e67e22;
+}
+
+/* 8. MODAL QR CODE (POPUP) */
+.qr-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.75); /* Màu nền đen mờ */
+  z-index: 99999; /* Đảm bảo nằm trên cùng */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(4px);
+}
+
+.qr-card {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: popupFade In 0.4s ease;
+}
+
+.qr-card h3 {
+  color: #2980b9;
+  font-size: 1.4rem;
+  border: none;
+}
+
+.qr-image-box {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 15px 0;
+  display: inline-block;
+  border: 2px solid #e9ecef;
+}
+
+.qr-image-box img {
+  max-width: 100%;
+  width: 250px;
+  display: block;
+}
+
+.qr-note {
+  background: #e3f2fd;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  color: #2c3e50;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.qr-note p {
+  margin: 5px 0;
+}
+
+.btn-finish {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+  background: #27ae60;
+  color: white;
+  padding: 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-finish:hover {
+  background: #219150;
+}
